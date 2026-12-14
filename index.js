@@ -281,7 +281,9 @@ function collectToolNames(ctx, exec) {
   try {
     // Resolve the calling agent's admitted set: preset-scoped tools (read,
     // write, pwsh, …) are invisible from the plugin's global view.
-    for (const definition of ctx.tools.definitions(exec?.agent, exec?.toolSet)) names.add(definition.name)
+    // `getAll(agent)` is the current query; the old `definitions(agent,
+    // toolSet)` API was removed in DSH 0.2.3-alpha.2.
+    for (const definition of ctx.tools.getAll(exec?.agent)) names.add(definition.name)
   } catch {
     // The registry is present but a scope error should not block saving.
   }
